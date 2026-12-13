@@ -10,7 +10,7 @@
 
 - 純靜態網頁（無建置步驟、無框架）
 - `index.html`：中文主頁
-- `en.html`：英文版（譯文審校後對外開放）
+- `en.html`：英文版
 - `style.css`：中英文共用樣式表（含響應式與列印樣式）
 - `profile.jpg`：個人頭像（520×520）
 - 字型：EB Garamond／Noto Serif TC／JetBrains Mono（Google Fonts）
