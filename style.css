@@ -286,9 +286,6 @@ html[lang="en"] .nav-links {
     gap: 10px;
 }
 
-/* 奇數項時，最後一項跨兩欄，避免尾行不齊 */
-.hero-contact-item--wide { grid-column: 1 / -1; }
-
 .hero-contact-item svg {
     width: 14px;
     height: 14px;
