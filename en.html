@@ -3,15 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lo-Wei Lee, Ph.D.｜Smart Government・Data Governance・Technology Law</title>
+    <title>Lo-Wei Lee, Ph.D. | Smart Government · Data Governance · Technology Law</title>
     <meta name="description" content="Lo-Wei Lee, Ph.D., Assistant Professor at Taiwan Police College; Ph.D. in Public Administration, National Chengchi University. Research: smart government, government data governance, AI algorithmic governance, and technology law, with quantitative methods centered on structural equation modeling (SEM).">
 
     <!-- ══════════════════════════════════════════════════════════════════
-         DRAFT — 譯文尚未經 Kevin 審校（工單 B4）。
+         DRAFT — 譯文待 Kevin 確認（對照表已更新為 2026-12-13 版）。
          上線程序：
-         1. Kevin 審校完成後，刪除下一行的 robots noindex
+         1. Kevin 確認完成後，刪除下一行的 robots noindex
          2. 取消本檔與 index.html 中 hreflang 三行的註解
-         3. 在 index.html 的 nav 加入 <a class="nav-lang" href="en.html">EN</a>
+         3. 取消 index.html 的 nav 語言鈕 <a class="nav-lang" href="en.html" hreflang="en">EN</a> 註解
+         4. 取消 sitemap.xml 中 en.html 條目的註解
          ══════════════════════════════════════════════════════════════════ -->
     <meta name="robots" content="noindex">
 
@@ -22,7 +23,7 @@
     <link rel="alternate" hreflang="x-default" href="https://loweilee.github.io/homepage/">
     -->
     <meta property="og:type" content="profile">
-    <meta property="og:title" content="Lo-Wei Lee, Ph.D.｜Smart Government・Data Governance・Technology Law">
+    <meta property="og:title" content="Lo-Wei Lee, Ph.D. | Smart Government · Data Governance · Technology Law">
     <meta property="og:description" content="Assistant Professor, Taiwan Police College. Ph.D. in Public Administration, National Chengchi University. Research on smart government, data governance, and AI algorithmic governance.">
     <meta property="og:url" content="https://loweilee.github.io/homepage/en.html">
     <meta property="og:image" content="https://loweilee.github.io/homepage/profile.jpg">
@@ -31,7 +32,8 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c3557'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23d4af65' font-family='serif'%3E%E6%9D%8E%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+TC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+TC:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 
     <script type="application/ld+json">
     {
@@ -67,990 +69,6 @@
       ]
     }
     </script>
-
-    <style>
-        /* ── CSS 變數 ── */
-        :root {
-            --ink:        #1a1a2e;
-            --ink-mid:    #2d2d4a;
-            --ink-light:  #5a5a78;
-            --rule:       #d4c5a9;
-            --parchment:  #faf8f3;
-            --cream:      #f2ede3;
-            --gold:       #b8963e;
-            --gold-light: #d4af65;
-            --gold-pale:  #f5eed8;
-            --gold-text:  #816427;
-            --blue-deep:  #1c3557;
-            --blue-mid:   #2e5085;
-            --blue-pale:  #e8eef6;
-            --white:      #ffffff;
-            --serif-display: 'EB Garamond', 'Noto Serif TC', serif;
-            --serif-body:    'Noto Serif TC', Georgia, serif;
-            --mono:          'JetBrains Mono', Consolas, monospace;
-            --transition:    0.28s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-        html { scroll-behavior: smooth; font-size: 18px; }
-
-        body {
-            font-family: var(--serif-body);
-            background-color: var(--parchment);
-            color: var(--ink);
-            line-height: 1.75;
-            overflow-x: hidden;
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background-image:
-                radial-gradient(ellipse at 20% 20%, rgba(28, 53, 87, 0.04) 0%, transparent 60%),
-                radial-gradient(ellipse at 80% 80%, rgba(184, 150, 62, 0.05) 0%, transparent 60%);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        /* ── 導覽列 ── */
-        nav {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: rgba(250, 248, 243, 0.92);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--rule);
-            padding: 0 clamp(20px, 5vw, 80px);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 62px;
-        }
-
-        .nav-brand {
-            font-family: var(--serif-display);
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--blue-deep);
-            letter-spacing: 0.01em;
-            text-decoration: none;
-            white-space: nowrap;
-        }
-
-        .nav-brand span {
-            color: var(--gold-text);
-            font-style: italic;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 26px;
-        }
-
-        .nav-links a {
-            font-family: var(--serif-body);
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: var(--ink-light);
-            text-decoration: none;
-            letter-spacing: 0.04em;
-            transition: color var(--transition);
-            position: relative;
-            white-space: nowrap;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -3px;
-            left: 0;
-            width: 0;
-            height: 1px;
-            background: var(--gold);
-            transition: width var(--transition);
-        }
-
-        .nav-links a:hover { color: var(--blue-deep); }
-        .nav-links a:hover::after { width: 100%; }
-
-        .nav-lang {
-            font-family: var(--mono);
-            font-size: 0.72rem;
-            letter-spacing: 0.08em;
-            border: 1px solid var(--rule);
-            border-radius: 2px;
-            padding: 2px 8px;
-        }
-
-        .nav-lang:hover { border-color: var(--gold); }
-        .nav-lang::after { display: none !important; }
-
-        /* ── Hero ── */
-        .hero {
-            position: relative;
-            background: linear-gradient(160deg, var(--blue-deep) 0%, #0f2240 60%, #1a1a2e 100%);
-            color: var(--white);
-            padding: clamp(50px, 8vw, 100px) clamp(20px, 6vw, 100px);
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0; right: 0;
-            width: 45%;
-            height: 100%;
-            background: linear-gradient(135deg, transparent 0%, rgba(184,150,62,0.06) 50%, transparent 100%);
-            pointer-events: none;
-        }
-
-        .hero::after {
-            content: '';
-            position: absolute;
-            top: 30px; right: 50px;
-            width: 180px;
-            height: 180px;
-            border: 1px solid rgba(184,150,62,0.18);
-            border-radius: 50%;
-            pointer-events: none;
-        }
-
-        .hero-inner {
-            position: relative;
-            z-index: 1;
-            max-width: 1080px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: auto 1fr;
-            gap: clamp(30px, 5vw, 70px);
-            align-items: center;
-        }
-
-        .avatar-frame {
-            position: relative;
-            flex-shrink: 0;
-            width: clamp(180px, 55vw, 260px);
-            height: clamp(180px, 55vw, 260px);
-        }
-
-        .avatar-frame::before {
-            content: '';
-            position: absolute;
-            top: -8px; left: -8px;
-            width: calc(100% + 16px);
-            height: calc(100% + 16px);
-            border: 1px solid var(--gold);
-            border-radius: 50%;
-            opacity: 0.5;
-        }
-
-        .avatar-frame::after {
-            content: '';
-            position: absolute;
-            top: -16px; left: -16px;
-            width: calc(100% + 32px);
-            height: calc(100% + 32px);
-            border: 1px solid rgba(184,150,62,0.2);
-            border-radius: 50%;
-        }
-
-        .profile-img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            object-position: center top;
-            border: 4px solid rgba(255,255,255,0.15);
-            display: block;
-            background: var(--blue-mid);
-        }
-
-        .hero-name {
-            font-family: var(--serif-display);
-            font-size: clamp(2.2rem, 5vw, 3.4rem);
-            font-weight: 600;
-            line-height: 1.1;
-            letter-spacing: -0.01em;
-            margin-bottom: 4px;
-        }
-
-        .hero-name-en {
-            font-family: var(--serif-display);
-            font-size: clamp(1rem, 2vw, 1.4rem);
-            font-weight: 400;
-            font-style: italic;
-            color: var(--gold-light);
-            margin-bottom: 18px;
-            letter-spacing: 0.02em;
-        }
-
-        .hero-rule {
-            width: 48px;
-            height: 2px;
-            background: linear-gradient(90deg, var(--gold), transparent);
-            margin-bottom: 20px;
-        }
-
-        .hero-position {
-            font-size: 0.95rem;
-            color: rgba(255,255,255,0.85);
-            margin-bottom: 6px;
-            display: flex;
-            align-items: baseline;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .hero-position strong {
-            color: rgba(255,255,255,0.95);
-            font-weight: 600;
-        }
-
-        .hero-edu {
-            font-size: 0.875rem;
-            color: rgba(255,255,255,0.72);
-            margin-bottom: 24px;
-        }
-
-        .hero-contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px 24px;
-            font-style: normal;
-        }
-
-        .hero-contact-item {
-            font-size: 0.85rem;
-            color: rgba(255,255,255,0.78);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .hero-contact-item--wide { grid-column: 1 / -1; }
-
-        .hero-contact-item svg {
-            width: 14px;
-            height: 14px;
-            flex-shrink: 0;
-            opacity: 0.7;
-            fill: var(--gold-light);
-        }
-
-        .hero-contact-item a {
-            color: rgba(255,255,255,0.85);
-            text-decoration: none;
-            transition: color var(--transition);
-        }
-
-        .hero-contact-item a:hover { color: var(--gold-light); }
-
-        /* ── 區塊容器 ── */
-        .section-wrap {
-            max-width: 1080px;
-            margin: 0 auto;
-            padding: 60px clamp(20px, 5vw, 40px);
-            position: relative;
-            z-index: 1;
-        }
-
-        .section-wrap + .section-wrap {
-            border-top: 1px solid var(--rule);
-        }
-
-        .section-wrap--tinted::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100vw;
-            background: var(--cream);
-            z-index: -1;
-        }
-
-        .section-wrap--tinted,
-        .section-wrap--tinted + .section-wrap {
-            border-top: none;
-        }
-
-        .section-header {
-            display: flex;
-            align-items: baseline;
-            gap: 16px;
-            margin-bottom: 40px;
-        }
-
-        .section-title {
-            font-family: var(--serif-display);
-            font-size: 1.7rem;
-            font-weight: 600;
-            color: var(--blue-deep);
-            letter-spacing: -0.01em;
-        }
-
-        .section-rule {
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(90deg, var(--rule), transparent);
-        }
-
-        /* ── 研究 ── */
-        .research-lead {
-            font-family: var(--serif-display);
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: var(--blue-deep);
-            line-height: 1.55;
-            margin-bottom: 18px;
-        }
-
-        .research-points {
-            list-style: none;
-            margin: 0 0 20px;
-            padding: 0;
-        }
-
-        .research-points li {
-            position: relative;
-            padding-left: 24px;
-            margin-bottom: 10px;
-            font-size: 0.92rem;
-            color: var(--ink-mid);
-            line-height: 1.6;
-        }
-
-        .research-points li::before {
-            content: "";
-            position: absolute;
-            left: 2px;
-            top: 0.55em;
-            width: 6px;
-            height: 6px;
-            background: var(--gold);
-            transform: rotate(45deg);
-        }
-
-        .research-close {
-            font-size: 0.95rem;
-            color: var(--ink-mid);
-            line-height: 1.7;
-            margin-bottom: 28px;
-        }
-
-        .research-close strong { color: var(--blue-deep); font-weight: 600; }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 32px;
-            list-style: none;
-        }
-
-        .tag {
-            font-family: var(--serif-body);
-            font-size: 0.875rem;
-            color: var(--blue-deep);
-            background: var(--blue-pale);
-            border: 1px solid rgba(46, 80, 133, 0.15);
-            padding: 5px 16px;
-            border-radius: 2px;
-        }
-
-        .tools-box {
-            background: var(--cream);
-            border: 1px solid var(--rule);
-            border-left: 3px solid var(--gold);
-            padding: 18px 22px;
-            border-radius: 0 4px 4px 0;
-        }
-
-        .tools-box-label {
-            font-size: 0.8rem;
-            font-family: var(--mono);
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--ink-light);
-            margin-bottom: 12px;
-        }
-
-        .tool-chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            list-style: none;
-        }
-
-        .chip {
-            font-family: var(--mono);
-            font-size: 0.8rem;
-            background: var(--ink);
-            color: rgba(255,255,255,0.85);
-            padding: 3px 12px;
-            border-radius: 2px;
-            letter-spacing: 0.05em;
-        }
-
-        .subsection-title {
-            font-family: var(--serif-display);
-            font-size: 1.15rem;
-            font-weight: 600;
-            color: var(--blue-deep);
-            margin-bottom: 20px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid var(--rule);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .subsection-title::before {
-            content: '';
-            width: 7px;
-            height: 7px;
-            background: var(--gold);
-            transform: rotate(45deg);
-            flex-shrink: 0;
-        }
-
-        .honor-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .honor-item {
-            display: grid;
-            grid-template-columns: 60px 1fr;
-            gap: 16px;
-            align-items: center;
-            padding: 16px 20px;
-            background: var(--white);
-            border: 1px solid var(--rule);
-            border-radius: 4px;
-            transition: box-shadow var(--transition), transform var(--transition);
-        }
-
-        .honor-item:hover {
-            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
-            transform: translateX(3px);
-        }
-
-        .honor-year {
-            font-family: var(--serif-display);
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: var(--gold-text);
-            text-align: center;
-            line-height: 1;
-        }
-
-        .honor-text { font-size: 0.95rem; color: var(--ink-mid); line-height: 1.5; }
-
-        .honor-badge {
-            display: inline-block;
-            background: var(--gold);
-            color: var(--ink);
-            font-size: 0.7rem;
-            font-weight: 700;
-            padding: 1px 8px;
-            border-radius: 2px;
-            margin-left: 6px;
-            letter-spacing: 0.05em;
-        }
-
-        .project-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .project-item {
-            padding: 18px 22px;
-            background: var(--white);
-            border: 1px solid var(--rule);
-            border-radius: 4px;
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 12px;
-            align-items: center;
-            transition: box-shadow var(--transition);
-        }
-
-        .project-item:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
-
-        .project-name { font-size: 0.95rem; font-weight: 600; color: var(--blue-deep); margin-bottom: 4px; }
-        .project-meta { font-size: 0.85rem; color: var(--ink-light); }
-        .project-role {
-            font-family: var(--mono);
-            font-size: 0.78rem;
-            background: var(--blue-pale);
-            color: var(--blue-mid);
-            padding: 3px 10px;
-            border-radius: 2px;
-            white-space: nowrap;
-        }
-
-        /* ── Projects & Honors (stacked) ── */
-        .projects-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 48px;
-        }
-
-        .project-group { margin-bottom: 28px; }
-        .project-group:last-child { margin-bottom: 0; }
-
-        .project-group-label {
-            font-family: var(--mono);
-            font-size: 0.76rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--blue-mid);
-            margin-bottom: 14px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .project-group-label::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: var(--rule);
-        }
-
-        .nstc-project {
-            padding: 24px 26px;
-            background: linear-gradient(160deg, var(--blue-pale) 0%, var(--white) 65%);
-            border: 1px solid var(--gold);
-            border-radius: 6px;
-            box-shadow: 0 4px 22px rgba(0,0,0,0.05);
-        }
-        .nstc-project-head {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 16px;
-            align-items: start;
-            margin-bottom: 18px;
-        }
-        .nstc-project-name {
-            font-family: var(--serif-display);
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--blue-deep);
-            line-height: 1.45;
-        }
-        .project-role--pi {
-            background: var(--gold);
-            color: var(--ink);
-            font-weight: 700;
-        }
-        .nstc-project-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .nstc-meta-chip {
-            font-size: 0.8rem;
-            color: var(--ink-mid);
-            background: var(--white);
-            border: 1px solid var(--rule);
-            border-radius: 3px;
-            padding: 4px 11px;
-        }
-        .nstc-meta-chip strong { color: var(--blue-deep); font-weight: 600; }
-
-        .honor-list--grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-        }
-
-        /* ── 著作 ── */
-        .pub-category { margin-bottom: 44px; }
-        .pub-category:last-child { margin-bottom: 0; }
-
-        .pub-category-title {
-            font-family: var(--serif-display);
-            font-size: 1.15rem;
-            font-weight: 600;
-            color: var(--blue-deep);
-            margin-bottom: 20px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid var(--rule);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .pub-category-title::before {
-            content: '';
-            width: 7px;
-            height: 7px;
-            background: var(--gold);
-            transform: rotate(45deg);
-            flex-shrink: 0;
-        }
-
-        .pub-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .pub-item {
-            padding: 16px 20px 16px 44px;
-            position: relative;
-            font-size: 0.925rem;
-            line-height: 1.7;
-            color: var(--ink-mid);
-            text-align: left;
-            border-radius: 3px;
-            transition: background var(--transition);
-        }
-
-        .pub-item:hover { background: var(--white); }
-
-        .pub-item::before {
-            content: '';
-            position: absolute;
-            left: 20px;
-            top: 24px;
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            background: var(--gold);
-        }
-
-        .pub-item:not(:last-child)::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 20px;
-            right: 0;
-            height: 1px;
-            background: var(--rule);
-            opacity: 0.5;
-        }
-
-        .pub-link {
-            display: inline-block;
-            margin-left: 6px;
-            font-family: var(--mono);
-            font-size: 0.72rem;
-            letter-spacing: 0.04em;
-            color: var(--gold-text);
-            text-decoration: none;
-            border-bottom: 1px solid var(--gold);
-            white-space: nowrap;
-            transition: color var(--transition), border-color var(--transition);
-        }
-
-        .pub-link:hover {
-            color: var(--blue-deep);
-            border-bottom-color: var(--blue-deep);
-        }
-
-        .label {
-            display: inline-block;
-            font-size: 0.7rem;
-            font-family: var(--mono);
-            font-weight: 500;
-            padding: 1px 7px;
-            border-radius: 2px;
-            vertical-align: middle;
-            margin-right: 6px;
-            letter-spacing: 0.05em;
-        }
-
-        .label-tssci  { background: var(--blue-deep); color: #fff; }
-        .label-accept { background: var(--gold);      color: var(--ink); }
-        .label-wip    { background: var(--ink-light); color: #fff; }
-        .label-ssci   { background: #1a6b3c;          color: #fff; }
-        .label-rr        { background: #b85c3a;          color: #fff; }
-        .label-draft     { background: #3e6b8a;          color: #fff; }
-        .label-review    { background: #6b4a8a;          color: #fff; }
-        .label-writing   { background: var(--ink-light); color: #fff; }
-        .label-amendment { background: #8a5a3a;          color: #fff; }
-
-        /* ── 實作作品 ── */
-        .impl-project {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 20px;
-            align-items: center;
-            padding: 18px 22px;
-            background: linear-gradient(135deg, var(--blue-deep) 0%, #0f2240 60%, #1a1a2e 100%);
-            border: 1px solid rgba(184, 150, 62, 0.3);
-            border-radius: 4px;
-            text-decoration: none;
-            color: var(--white);
-            transition: box-shadow var(--transition), transform var(--transition);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .impl-project::before {
-            content: '';
-            position: absolute;
-            top: 0; right: 0;
-            width: 180px; height: 100%;
-            background: linear-gradient(135deg, transparent 0%, rgba(184,150,62,0.08) 50%, transparent 100%);
-            pointer-events: none;
-        }
-
-        .impl-project:hover {
-            box-shadow: 0 4px 16px rgba(28, 53, 87, 0.22);
-            transform: translateY(-1px);
-        }
-
-        .impl-project-eyebrow { margin-bottom: 6px; }
-
-        .impl-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(184, 150, 62, 0.18);
-            border: 1px solid var(--gold);
-            color: var(--gold-light);
-            font-size: 0.68rem;
-            font-family: var(--mono);
-            padding: 2px 10px;
-            border-radius: 2px;
-            letter-spacing: 0.08em;
-        }
-
-        .impl-project-name {
-            font-family: var(--serif-display);
-            font-size: 1.05rem;
-            font-weight: 600;
-            margin-bottom: 4px;
-            line-height: 1.3;
-        }
-
-        .impl-project-en {
-            color: var(--gold-light);
-            font-style: italic;
-            font-weight: 400;
-            font-size: 0.85rem;
-            margin-left: 6px;
-        }
-
-        .impl-project-tagline {
-            font-size: 0.84rem;
-            color: rgba(255,255,255,0.78);
-            margin-bottom: 10px;
-            line-height: 1.55;
-        }
-
-        .impl-project-features {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            list-style: none;
-        }
-
-        .impl-feature {
-            font-size: 0.72rem;
-            background: rgba(255,255,255,0.08);
-            border: 1px solid rgba(184,150,62,0.22);
-            color: rgba(255,255,255,0.8);
-            padding: 2px 8px;
-            border-radius: 2px;
-            letter-spacing: 0.02em;
-        }
-
-        .impl-cta {
-            font-family: var(--serif-display);
-            font-size: 0.85rem;
-            color: var(--gold-light);
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 16px;
-            border: 1px solid var(--gold);
-            border-radius: 2px;
-            transition: all var(--transition);
-            white-space: nowrap;
-            position: relative;
-            z-index: 1;
-        }
-
-        .impl-project:hover .impl-cta {
-            background: var(--gold);
-            color: var(--ink);
-        }
-
-        .featured-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .impl-project-locked { cursor: default; }
-
-        .impl-project-locked:hover {
-            box-shadow: none;
-            transform: none;
-        }
-
-        .impl-badge-internal {
-            background: rgba(255,255,255,0.08);
-            border-color: rgba(255,255,255,0.25);
-            color: rgba(255,255,255,0.8);
-        }
-
-        .impl-cta-locked {
-            font-family: var(--mono);
-            font-size: 0.72rem;
-            color: rgba(255,255,255,0.72);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 14px;
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 2px;
-            background: rgba(255,255,255,0.05);
-            letter-spacing: 0.06em;
-            position: relative;
-            z-index: 1;
-        }
-
-        .impl-cta-locked-text {
-            text-align: center;
-            line-height: 1.45;
-        }
-
-        /* ── 教學 ── */
-        .teaching-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-        }
-
-        .teaching-card {
-            background: var(--white);
-            border: 1px solid var(--rule);
-            border-radius: 4px;
-            padding: 22px 20px;
-            transition: box-shadow var(--transition), transform var(--transition);
-        }
-
-        .teaching-card:hover {
-            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
-            transform: translateY(-2px);
-        }
-
-        .teaching-card-title {
-            font-family: var(--serif-display);
-            font-size: 1.05rem;
-            font-weight: 600;
-            color: var(--blue-deep);
-            margin-bottom: 14px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid var(--gold);
-            display: inline-block;
-        }
-
-        .teaching-card ul {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .teaching-card ul li {
-            font-size: 0.9rem;
-            color: var(--ink-mid);
-            padding-left: 16px;
-            position: relative;
-        }
-
-        .teaching-card ul li::before {
-            content: '—';
-            position: absolute;
-            left: 0;
-            color: var(--gold);
-            font-weight: 300;
-        }
-
-        /* ── Footer ── */
-        footer {
-            background: var(--ink);
-            color: rgba(255,255,255,0.62);
-            text-align: center;
-            padding: 36px 20px;
-            font-size: 0.83rem;
-            font-family: var(--serif-body);
-            letter-spacing: 0.04em;
-            position: relative;
-            z-index: 1;
-        }
-
-        footer a { color: rgba(255,255,255,0.75); text-decoration: none; }
-        footer a:hover { color: var(--gold-light); }
-
-        .footer-updated {
-            margin-top: 6px;
-            font-size: 0.78rem;
-            color: rgba(255,255,255,0.55);
-        }
-
-        /* ── 動畫 ── */
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(16px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-
-        .hero-inner > * { animation: fadeInUp 0.7s ease both; }
-        .hero-inner > *:nth-child(2) { animation-delay: 0.1s; }
-
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            .hero-inner > * { animation: none; }
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-
-        /* ── 響應式 ── */
-        @media (max-width: 700px) {
-            .honor-list--grid { grid-template-columns: 1fr; }
-            .nstc-project-head { grid-template-columns: 1fr; }
-            .hero::after { display: none; }
-            .hero-inner {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-            .avatar-frame { margin: 0 auto; }
-            .hero-rule { margin: 0 auto 20px; }
-            .hero-position { justify-content: center; }
-            .hero-contact-item { justify-content: center; }
-            nav { padding: 0 16px; }
-            .nav-brand span { display: none; }
-            .nav-links { gap: 10px; }
-            .nav-links a { font-size: 0.75rem; }
-            .hero-contact-grid { grid-template-columns: 1fr; }
-            .project-item { grid-template-columns: 1fr; }
-            .impl-project {
-                grid-template-columns: 1fr;
-                gap: 14px;
-                padding: 16px 18px;
-            }
-            .impl-cta,
-            .impl-cta-locked { justify-content: center; }
-        }
-    </style>
 </head>
 <body>
 
@@ -1061,7 +79,7 @@
             <a href="#publications">Publications</a>
             <a href="#projects">Projects &amp; Honors</a>
             <a href="#teaching">Courses</a>
-            <a href="#featured-project">Projects</a>
+            <a href="#featured-project">Tools</a>
             <a class="nav-lang" href="index.html" hreflang="zh-Hant">中文</a>
         </div>
     </nav>
@@ -1150,7 +168,10 @@
                 <li class="chip">AMOS</li>
                 <li class="chip">SPSS</li>
                 <li class="chip">JASP</li>
-                <li class="chip">SEM</li>
+                <li class="chip">CB-SEM / PLS-SEM</li>
+                <li class="chip">NLP / STM</li>
+                <li class="chip">Survey Experiments</li>
+                <li class="chip">Delphi / AHP</li>
                 <li class="chip">GIS</li>
                 <li class="chip">Mixed Methods</li>
             </ul>
@@ -1168,7 +189,11 @@
             <h3 class="pub-category-title">Journal Articles</h3>
             <ul class="pub-list">
                 <li class="pub-item">
-                    <strong>Lee, L. W.</strong> (2026). From identity-based governance to capacity-based governance: Implications of data governance maturity for civil service reform in Taiwan [in Chinese]. <em>Journal of Civil Service, 18</em>(1), 59–108.<a class="pub-link" href="https://ws.exam.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMS9yZWxmaWxlLzkzMjMvNTA5OTkvMWYxNzgyYmItNDNkNy00MDI4LWExZTYtYmIxMTAyYmY0YTYwLnBkZg%3d%3d&amp;n=MTgtMS0zIOadjua0m%2be2rS0t5b6e6Lqr5YiG5rK755CG6LWw5ZCR6IO95Yqb5rK755CG77ya6LOH5paZ5rK755CG5oiQ54af5bqm5bCN5oiR5ZyL5paH5a6Y5Yi25bqm5pS56Z2p55qE5ZWf56S6LnBkZg%3d%3d" target="_blank" rel="noopener">Full text ↗</a>
+                    <span class="label label-tssci">TSSCI</span>
+                    Tseng, H. L., <strong>Lee, L. W.</strong>, &amp; Chu, P. Y. (2026). Toward trustworthy AI applications: An inventory, risks, and research issues of public-sector applications in Taiwan [in Chinese]. <em>Public Administration &amp; Policy, 83</em>, xx–xx. (Accepted, forthcoming)
+                </li>
+                <li class="pub-item">
+                    <strong>Lee, L. W.</strong> (2026). From status-based governance to capability-based governance: Implications of data governance maturity for Taiwan's civil service reform [in Chinese]. <em>Journal of Civil Service, 18</em>(1), 59–108.<a class="pub-link" href="https://ws.exam.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvMS9yZWxmaWxlLzkzMjMvNTA5OTkvMWYxNzgyYmItNDNkNy00MDI4LWExZTYtYmIxMTAyYmY0YTYwLnBkZg%3d%3d&amp;n=MTgtMS0zIOadjua0m%2be2rS0t5b6e6Lqr5YiG5rK755CG6LWw5ZCR6IO95Yqb5rK755CG77ya6LOH5paZ5rK755CG5oiQ54af5bqm5bCN5oiR5ZyL5paH5a6Y5Yi25bqm5pS56Z2p55qE5ZWf56S6LnBkZg%3d%3d" target="_blank" rel="noopener">Full text ↗</a>
                 </li>
                 <li class="pub-item">
                     <span class="label label-tssci">TSSCI</span>
@@ -1187,7 +212,7 @@
                     <strong>Lee, L. W.</strong> (2025). Bureaucratic failure or rising capacity? Diagnosing the transformation challenges of Taiwan's civil service system through data governance maturity [in Chinese]. <em>Journal of Civil Service</em> Cross-Generational Academic Roundtable Forum, Taipei.
                 </li>
                 <li class="pub-item">
-                    Wu, K. C., &amp; <strong>Lee, L. W.</strong> (2024). Evaluating the learning outcomes of the "Police Narrative Competence and Communication" course: The case of police college students performing public-safety and traffic duties [in Chinese]. 2024 Conference on Road Traffic Management Practice and Research, Taipei.
+                    Wu, G. J., &amp; <strong>Lee, L. W.</strong> (2024). Evaluating the learning outcomes of the "Police Narrative Competence and Communication" course: The case of police college students performing public-safety and traffic duties [in Chinese]. 2024 Conference on Road Traffic Management Practice and Research, Taipei.
                 </li>
                 <li class="pub-item">
                     Wang, H. S., Shen, M. C., &amp; <strong>Lee, L. W.</strong> (2023). A comparative study of teaching effectiveness in police narrative competence and communication [in Chinese]. 2023 Taiwan Police College Institutional Development Research Symposium, Taipei.
@@ -1202,10 +227,10 @@
                     Hsiao, N. Y., Li, T. Y., Yang, T. S., <strong>Lee, L. W.</strong>, &amp; Hsu, Y. H. (2018). Defining and training core digital governance competencies for civil servants in a new era [in Chinese]. 2018 TASPAA Annual Conference, Taipei.
                 </li>
                 <li class="pub-item">
-                    <strong>Lee, L.W.</strong>, and Chu, P.Y. (2018). A User Approach to Open Government Data Impact Assessment. <em>The 18th European Conference on eGovernment</em>, University of Santiago de Compostela.
+                    <strong>Lee, L. W.</strong>, &amp; Chu, P. Y. (2018). A User Approach to Open Government Data Impact Assessment. <em>The 18th European Conference on eGovernment</em>, University of Santiago de Compostela.
                 </li>
                 <li class="pub-item">
-                    <strong>Lee, L.W.</strong>, and Tseng, H.L. (2018). Citizen Participation and e-Government Usage Satisfaction in Taiwan. <em>The 18th European Conference on eGovernment</em>, University of Santiago de Compostela.
+                    <strong>Lee, L. W.</strong>, &amp; Tseng, H. L. (2018). Citizen Participation and e-Government Usage Satisfaction in Taiwan. <em>The 18th European Conference on eGovernment</em>, University of Santiago de Compostela.
                 </li>
             </ul>
         </div>
@@ -1267,8 +292,8 @@
                     <ul class="project-list">
                         <li class="project-item">
                             <div>
-                                <div class="project-name">Government Digital Governance Services Project (2026)</div>
-                                <div class="project-meta">Ministry of Digital Affairs &ensp;|&ensp; 2026.08 – 2027.07</div>
+                                <div class="project-name">Government Digital Governance Services Project (2026): Pre-Deployment Fundamental Rights Impact Assessment (FRIA) Mechanism for Public-Sector AI</div>
+                                <div class="project-meta">Ministry of Digital Affairs &ensp;|&ensp; 2026.09 – 2027.07</div>
                             </div>
                             <span class="project-role">Subproject Co-PI</span>
                         </li>
@@ -1307,6 +332,7 @@
                         </div>
                     </li>
                 </ul>
+                <p class="honor-thesis">Awarded doctoral dissertation: <span><em>An Assessment Framework of Government Data Governance from the Perspective of Internal Stakeholders</em></span> [in Chinese]</p>
             </div>
         </div>
     </section>
@@ -1346,7 +372,7 @@
         </div>
     </section>
 
-    <!-- ── Featured Project ── -->
+    <!-- ── Featured Projects ── -->
     <section class="section-wrap" id="featured-project" aria-labelledby="featured-title">
         <div class="section-header">
             <h2 class="section-title" id="featured-title">Featured Projects</h2>
@@ -1366,8 +392,8 @@
                         A browser-based statistical analysis tool built for social science students and instructors in Taiwan: generative-AI development, social science research methods, and privacy-by-design.
                     </div>
                     <ul class="impl-project-features">
-                        <li class="impl-feature">14 statistical methods</li>
-                        <li class="impl-feature">Aligned with SPSS / JASP</li>
+                        <li class="impl-feature">28 statistical methods (incl. CFA / PLS-SEM)</li>
+                        <li class="impl-feature">Validated against SPSS / R (1,200+ tests)</li>
                         <li class="impl-feature">Local computation · zero upload</li>
                         <li class="impl-feature">APA write-ups in EN / ZH</li>
                     </ul>
@@ -1400,7 +426,7 @@
 
     <footer>
         <p>&copy; 2026 Lo-Wei Lee, Ph.D. &ensp;·&ensp; Taiwan Police College</p>
-        <p class="footer-updated">Updated: July 2026</p>
+        <p class="footer-updated">Updated: December 2026</p>
     </footer>
 
 </body>
