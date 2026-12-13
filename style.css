@@ -18,7 +18,7 @@
     --blue-pale:  #e8eef6;
     --white:      #ffffff;
     --serif-display: 'EB Garamond', 'Noto Serif TC', serif;
-    --serif-body:    'Noto Serif TC', Georgia, serif;
+    --serif-body:    'EB Garamond', 'Noto Serif TC', Georgia, serif;
     --mono:          'JetBrains Mono', Consolas, monospace;
     --transition:    0.28s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -29,6 +29,7 @@
 strong, b { font-weight: 600; }
 
 html { scroll-behavior: smooth; font-size: 18px; }
+html[lang="en"] { font-size: 19px; }
 
 body {
     font-family: var(--serif-body);
@@ -62,7 +63,8 @@ nav {
     padding: 0 clamp(20px, 5vw, 80px);
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 28px;
     height: 62px;
 }
 
@@ -74,6 +76,7 @@ nav {
     letter-spacing: 0.01em;
     text-decoration: none;
     white-space: nowrap;
+    margin-right: auto;
 }
 
 .nav-brand span {
@@ -120,14 +123,22 @@ html[lang="en"] .nav-links {
 .nav-lang {
     font-family: var(--mono);
     font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--ink-light);
+    text-decoration: none;
     letter-spacing: 0.08em;
     border: 1px solid var(--rule);
     border-radius: 2px;
-    padding: 2px 8px;
+    padding: 2px 9px;
+    white-space: nowrap;
+    transition: color var(--transition), border-color var(--transition), background var(--transition);
 }
 
-.nav-lang:hover { border-color: var(--gold); }
-.nav-lang::after { display: none !important; }
+.nav-lang:hover {
+    color: var(--blue-deep);
+    border-color: var(--gold);
+    background: var(--gold-pale);
+}
 
 /* ── Hero ── */
 .hero {
@@ -294,6 +305,16 @@ html[lang="en"] .nav-links {
 
 .hero-contact-item a:hover { color: var(--gold-light); }
 
+/* ── 錨點緩衝與無障礙焦點 ── */
+section[id] { scroll-margin-top: 62px; }
+#honors { scroll-margin-top: 84px; }
+
+a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
 /* ── 區塊容器 ── */
 .section-wrap {
     max-width: 1080px;
@@ -363,12 +384,14 @@ html[lang="en"] .nav-links {
     color: var(--blue-deep);
     line-height: 1.55;
     margin-bottom: 18px;
+    max-width: 760px;
 }
 
 .research-points {
     list-style: none;
     margin: 0 0 20px;
     padding: 0;
+    max-width: 760px;
 }
 
 .research-points li {
@@ -396,6 +419,7 @@ html[lang="en"] .nav-links {
     color: var(--ink-mid);
     line-height: 1.7;
     margin-bottom: 28px;
+    max-width: 760px;
 }
 
 .research-close strong { color: var(--blue-deep); font-weight: 600; }
@@ -445,12 +469,13 @@ html[lang="en"] .nav-links {
 
 .chip {
     font-family: var(--mono);
-    font-size: 0.8rem;
-    background: var(--ink);
-    color: rgba(255,255,255,0.85);
+    font-size: 0.78rem;
+    background: var(--white);
+    color: var(--ink-mid);
+    border: 1px solid var(--rule);
     padding: 3px 12px;
     border-radius: 2px;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.03em;
 }
 
 .subsection-title {
@@ -697,10 +722,14 @@ html[lang="en"] .nav-links {
 }
 
 .pub-item {
-    padding: 16px 20px 16px 44px;
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    gap: 16px;
+    align-items: baseline;
+    padding: 16px 20px;
     position: relative;
     font-size: 0.925rem;
-    line-height: 1.7;
+    line-height: 1.72;
     color: var(--ink-mid);
     text-align: left;
     border-radius: 3px;
@@ -709,15 +738,25 @@ html[lang="en"] .nav-links {
 
 .pub-item:hover { background: var(--white); }
 
-.pub-item::before {
-    content: '';
-    position: absolute;
-    left: 20px;
-    top: 24px;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--gold);
+.pub-year {
+    font-family: var(--serif-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--gold-text);
+    letter-spacing: 0.02em;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.pub-body {
+    min-width: 0;
+    max-width: 860px;
+}
+
+.pub-body strong {
+    color: var(--ink);
+    font-weight: 600;
 }
 
 .pub-item:not(:last-child)::after {
@@ -725,7 +764,7 @@ html[lang="en"] .nav-links {
     position: absolute;
     bottom: 0;
     left: 20px;
-    right: 0;
+    right: 20px;
     height: 1px;
     background: var(--rule);
     opacity: 0.5;
@@ -882,30 +921,47 @@ html[lang="en"] .nav-links {
     gap: 12px;
 }
 
-.impl-project-locked { cursor: default; }
+.impl-project-locked {
+    cursor: default;
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--blue-mid);
+    color: var(--ink);
+}
+
+.impl-project-locked::before { display: none; }
 
 .impl-project-locked:hover {
     box-shadow: none;
     transform: none;
 }
 
+.impl-project-locked .impl-project-name { color: var(--blue-deep); }
+.impl-project-locked .impl-project-en { color: var(--gold-text); }
+.impl-project-locked .impl-project-tagline { color: var(--ink-mid); }
+.impl-project-locked .impl-feature {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    color: var(--ink-mid);
+}
+
 .impl-badge-internal {
-    background: rgba(255,255,255,0.08);
-    border-color: rgba(255,255,255,0.25);
-    color: rgba(255,255,255,0.8);
+    background: var(--blue-pale);
+    border-color: rgba(46, 80, 133, 0.25);
+    color: var(--blue-mid);
 }
 
 .impl-cta-locked {
     font-family: var(--mono);
     font-size: 0.72rem;
-    color: rgba(255,255,255,0.72);
+    color: var(--ink-light);
     display: inline-flex;
     align-items: center;
     gap: 8px;
     padding: 6px 14px;
-    border: 1px solid rgba(255,255,255,0.2);
+    border: 1px solid var(--rule);
     border-radius: 2px;
-    background: rgba(255,255,255,0.05);
+    background: var(--parchment);
     letter-spacing: 0.06em;
     position: relative;
     z-index: 1;
@@ -1014,7 +1070,46 @@ footer a:hover { color: var(--gold-light); }
     }
 }
 
-/* ── 響應式 ── */
+/* ── 響應式：導覽列雙行與錨點緩衝 ── */
+@media (max-width: 760px) {
+    section[id] { scroll-margin-top: 78px; }
+    #honors { scroll-margin-top: 96px; }
+    nav {
+        height: auto;
+        padding: 9px 16px 7px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 6px 12px;
+    }
+    .nav-brand {
+        grid-column: 1;
+        grid-row: 1;
+        margin-right: 0;
+        font-size: 1.02rem;
+    }
+    .nav-brand span { display: none; }
+    .nav-lang {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+    }
+    .nav-links,
+    html[lang="en"] .nav-links {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-content: space-between;
+        gap: 6px;
+        padding-top: 6px;
+        border-top: 1px solid rgba(212, 197, 169, 0.45);
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { font-size: 13.5px; letter-spacing: 0.02em; }
+    html[lang="en"] .nav-links a { font-size: 12.5px; letter-spacing: 0; }
+}
+
+/* ── 響應式：版面折行 ── */
 @media (max-width: 700px) {
     .honor-list--grid { grid-template-columns: 1fr; }
     .nstc-project-head { grid-template-columns: 1fr; }
@@ -1027,13 +1122,17 @@ footer a:hover { color: var(--gold-light); }
     .hero-rule { margin: 0 auto 20px; }
     .hero-position { justify-content: center; }
     .hero-contact-item { justify-content: center; }
-    nav { padding: 0 16px; }
-    .nav-brand span { display: none; }
-    .nav-links { gap: 10px; }
-    html[lang="en"] .nav-links { gap: 10px; }
-    .nav-links a { font-size: 0.78rem; }
-    html[lang="en"] .nav-links a { font-size: 0.75rem; }
     .hero-contact-grid { grid-template-columns: 1fr; }
+    .pub-item {
+        grid-template-columns: 44px 1fr;
+        gap: 10px;
+        padding: 14px 10px;
+    }
+    .pub-item:not(:last-child)::after {
+        left: 10px;
+        right: 10px;
+    }
+    .pub-year { font-size: 0.96rem; }
     .project-item { grid-template-columns: 1fr; }
     .impl-project {
         grid-template-columns: 1fr;
@@ -1118,18 +1217,25 @@ footer a:hover { color: var(--gold-light); }
         box-shadow: none !important;
     }
 
-    .impl-project {
+    .impl-project,
+    .impl-project-locked {
         background: #fff !important;
         color: #000 !important;
         border: 1px solid #999 !important;
     }
 
     .impl-project-name,
+    .impl-project-locked .impl-project-name,
     .impl-cta {
         color: var(--blue-deep);
     }
 
     .impl-project-en,
+    .impl-project-locked .impl-project-en {
+        color: var(--gold-text);
+        background: transparent;
+    }
+
     .impl-badge {
         color: var(--gold-text);
         background: #f6f4ee;
@@ -1143,11 +1249,13 @@ footer a:hover { color: var(--gold-light); }
         border-color: #999;
     }
 
-    .impl-project-tagline {
+    .impl-project-tagline,
+    .impl-project-locked .impl-project-tagline {
         color: #222;
     }
 
-    .impl-feature {
+    .impl-feature,
+    .impl-project-locked .impl-feature {
         color: #222;
         background: #f5f5f5;
         border-color: #bbb;
